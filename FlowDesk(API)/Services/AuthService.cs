@@ -30,8 +30,15 @@ namespace FlowDesk_API_.Services
                     UserName = dto.Nome,
                 };
 
-                return await _userManager.CreateAsync(usuario, dto.Senha);
-            
+               var resultado = await _userManager.CreateAsync(usuario, dto.Senha);
+            if (!resultado.Succeeded)
+                return resultado;
+
+            var resultadoRole = await _userManager.AddToRoleAsync(
+                usuario, "Cliente");
+
+            return resultadoRole;
+
         }
 
         public async Task<string> LogarUsuario(LoginUsuarioDto dto)

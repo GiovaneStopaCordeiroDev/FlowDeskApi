@@ -5,7 +5,6 @@
         public UsuarioNaoTecnicoException() : base("O usuário informado não é um técnico.")
         {
         }
-    }
-    {
+
     }
 }

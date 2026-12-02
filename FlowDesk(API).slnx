@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="FlowDesk(API)/FlowDesk(API).csproj" />
+  <Project Path="FlowDesk.Tests/FlowDesk.Tests.csproj" Id="588ff030-7620-40d3-affe-7fc2dc63587c" />
 </Solution>

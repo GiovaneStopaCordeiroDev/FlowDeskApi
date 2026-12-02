@@ -1,4 +1,5 @@
-﻿using FlowDesk_API_.Services;
+﻿using FlowDesk_API_.Dtos;
+using FlowDesk_API_.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -30,6 +31,18 @@ namespace FlowDesk_API_.Controllers
             {
                 return BadRequest(resultado.Errors);    
             }
+
+            return NoContent();
+        }
+
+        [Authorize(Roles = "Administrador")]
+        [HttpPatch("{usuarioId}/empresa")]
+        public async Task<IActionResult> VincularEmpresa(
+            string usuarioId,
+            VincularUsuarioEmpresaDto dto)
+        {
+            await _usuarioService.VincularEmpresa(
+                usuarioId, dto.EmpresaId);
 
             return NoContent();
         }

@@ -1,4 +1,5 @@
 using FlowDesk_API_.Context;
+using FlowDesk_API_.Exceptions;
 using FlowDesk_API_.Modelos;
 using FlowDesk_API_.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -63,6 +64,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<UsuarioService>();
 builder.Services.AddScoped<EmpresaService>();
+builder.Services.AddExceptionHandler<ExceptionHandler>();
 
 builder.Services
     .AddIdentity<Usuario, IdentityRole>()
@@ -143,6 +145,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthentication();
 
+app.UseExceptionHandler("/error");
+
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
@@ -150,3 +154,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }

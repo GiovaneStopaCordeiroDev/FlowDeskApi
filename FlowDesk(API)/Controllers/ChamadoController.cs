@@ -73,6 +73,10 @@ namespace FlowDesk_API_.Controllers
         public async Task<IActionResult> ListarChamadoPorId(Guid id)
         {
             var chamado = await _service.ListarChamadoPorId(id);
+
+            if(chamado is null)
+                return NotFound();
+
             return Ok(chamado);
         }
 
@@ -93,7 +97,7 @@ namespace FlowDesk_API_.Controllers
         }
 
         [Authorize(Roles = "Gestor, Administrador")]
-        [HttpDelete("{id}")]
+        [HttpDelete("{id}/deletarChamado")]
         public async Task<IActionResult> DeletarChamado(Guid id)
         {
            await _service.DeletarChamado(id);

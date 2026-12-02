@@ -56,7 +56,7 @@ namespace FlowDesk_API_.Services
 
             if(chamado == null)
             {
-                throw new Exception("Chamado nullo");
+                return null;
             }
 
             return new LerChamadoDto
@@ -86,6 +86,7 @@ namespace FlowDesk_API_.Services
             var novoComentario = new Comentario
             {
                 Id = Guid.NewGuid(),
+                AutorId = usuarioId,
                 ConteudoComentario = dto.ConteudoComentario,
                 CriadoEmUtc = DateTimeOffset.UtcNow
             };
