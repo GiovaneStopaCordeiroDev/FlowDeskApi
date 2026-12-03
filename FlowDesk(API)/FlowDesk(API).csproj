@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>FlowDesk_API_</RootNamespace>
+    <UserSecretsId>d8c9ee29-4358-43ba-b9e6-9931df5fec50</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

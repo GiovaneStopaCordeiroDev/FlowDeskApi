@@ -84,7 +84,7 @@ builder.Services.AddAuthentication(opts =>
     {
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey
-        (Encoding.UTF8.GetBytes(jwtSecret)),
+        (Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secret"])),
         ValidateAudience = false,
         ValidateIssuer = false,
         ClockSkew = TimeSpan.Zero
@@ -93,7 +93,7 @@ builder.Services.AddAuthentication(opts =>
 });
 
 
-var connectionString = builder.Configuration.GetConnectionString("FlowDeskConnection")
+var connectionString = builder.Configuration["ConnectionStrings:FlowDeskConnection"]
     ?? throw new InvalidOperationException("Configure a connection string FlowDeskConnection.");
 builder.Services.AddDbContext<FlowDeskContext>(opts => opts.UseNpgsql(connectionString));
 

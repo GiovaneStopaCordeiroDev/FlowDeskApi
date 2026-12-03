@@ -162,8 +162,6 @@ namespace FlowDesk.Tests
             {
                 Id = Guid.NewGuid(),
                 Nome = "Empresa Teste",
-
-
             };
             context.Add(empresa);
 
@@ -173,6 +171,7 @@ namespace FlowDesk.Tests
                 UserName = nome,
                 EmpresaId = empresa.Id,
             };
+
             await userManager.CreateAsync(usuario, "Senha@123");
             await userManager.AddToRoleAsync(usuario, cargo);
 

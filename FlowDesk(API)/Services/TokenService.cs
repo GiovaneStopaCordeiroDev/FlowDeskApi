@@ -7,13 +7,14 @@ using System.Text;
 
 namespace FlowDesk_API_.Services
 {
-    public class TokenService
+    public class TokenService 
     {
-
+        private readonly IConfiguration _configuration;
         private UserManager<Usuario> _userManager;
-        public TokenService(UserManager<Usuario> userManager)
+        public TokenService(UserManager<Usuario> userManager, IConfiguration configuration)
         {
             _userManager = userManager;
+            _configuration = configuration;
         }
 
         public async Task<string> GenerateToken(Usuario usuario)
@@ -31,7 +32,7 @@ namespace FlowDesk_API_.Services
                 claims.Add(new Claim(ClaimTypes.Role, role));
             }
 
-            var chave = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("eif349fre9ifr39i544y3f43h43eud4fr38934f9ir9"));
+            var chave = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Secret"]));
 
             var signinCredentials = new SigningCredentials(chave, SecurityAlgorithms.HmacSha256);
 
