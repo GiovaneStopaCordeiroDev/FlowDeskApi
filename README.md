@@ -1,15 +1,71 @@
-# FlowDesk API
+#FlowDesk Api RESTFul
 
-API REST para gerenciamento de chamados, empresas e usuários, construída com ASP.NET Core, Entity Framework Core e PostgreSQL.
+O FlowDesk é um sistema de chamados para empresas que contratam técnicos para resolver falhas de serviços
 
-## Configuração local
+##Funcionalidades-
+1. Criação, exclusão e modificação de chamados
+2. Cargos definidos e suas permissões(Cliente, Técnico, Gestor e Administrador)
+3. Cliente gera chamados e pode listar chamados pra própria empresa somente
+4. Técnico é atribuído no chamado para se tornar o responsável da resolução da falha
+5. Gestor Atribui o Técnico ao chamado e pode listar os chamados das empresas no geral
+6. Administrador possui capacidade de adicionar cargos e as demais permissões
 
-Configure as variáveis de ambiente antes de iniciar a API:
+##Tecnologias Utilizadas-
+1. C#
+2. .Net Framework
+3. JWTBearer
+4. xUnit
+5. PostgreSQL
+6. Identity
 
-```powershell
-$env:ConnectionStrings__FlowDeskConnection = "Host=localhost;Port=5432;Database=FlowDeskDb;Username=postgres;Password=sua-senha"
-$env:Jwt__Secret = "gere-uma-chave-secreta-com-pelo-menos-32-caracteres"
-dotnet run --project "FlowDesk(API)/FlowDesk(API).csproj"
-```
+##Arquitetura e Organização
+Pasta Controllers - Feita para organizar os controllers de cada parte das requisições(chamados, login, empresa e usuario);
+Pasta Service - Montagem do que cada endpoint retornará para evitar que as classes de controller fiquem muito volumoso e melhor tratamento de possiveis falhas;
+Pasta DTOs - Modelos de criação, exclusão, leitura e atribuição de técnicos;
+Pasta Context - Onde guarda o código de configuração do banco de dados ;
+Pasta Models - Modelos principais(Chamados, Usuarios, Empresa, etc...);
+Pasta Exceptions - Onde foi mantido as exceções personalizadas para um retorno de falha mais controlado.
+--
+###Projeto de Testes do FlowDesk
+ChamadoControllerTest.cs - Onde reside todos os testes unitários relacionados aos endpoints do chamado;
+CustomWebApplicationFactory.cs - Parte do teste em que é feita do DbContext para uma variação de testes para criação de usuarios de testes com roles e autorizações;
+TestAuthHandler.cs - Onde é feito a mudança do JWT e o Schema de teste para tratamento do usuario de teste.
 
-O Swagger/OpenAPI fica disponível no ambiente de desenvolvimento. Nunca publique valores reais de conexão ou chaves JWT.
+##Endpoints ChamadoController
+| Endpoint | Método | Quem pode acessar |
+|---|---|---|
+| `/api/v1/chamado/listaChamado` | GET | Administrador, Gestor |
+| `/api/v1/chamado/{id}/listarporid` | GET | Administrador, Gestor |
+| `/api/v1/chamado/listaChamadoPorEmpresa` | GET | Administrador, Gestor |
+| `/api/v1/chamado/publicaChamado` | POST | Qualquer usuário autenticado |
+| `/api/v1/chamado/adicionaComentario` | POST | Gestor, Tecnico |
+| `/api/v1/chamado/{id}/atribuirTecnico  ` | PATCH | Gestor |
+| `/api/v1/chamado/{id}/alterarStatus` | PATCH | Administrador, Gestor |
+| `/api/v1/chamado/{id}/alterarStatus` | PATCH | Gestor |
+| `/api/v1/chamado/{id}/deletarChamado` | DELETE| Gestor, Administrador|
+
+##Endpoints UsuarioController
+| Endpoint | Método | Quem pode acessar |
+|---|---|---|
+| `/api/v1/usuario/atribuir-perfil` | POST | Administrador |
+| `/api/v1/usuario/{usuarioId}/empresa` | PATCH | Administrador |
+
+##Endpoints AuthController
+| Endpoint | Método | Quem pode acessar |
+|---|---|---|
+| `api/v1/auth/registro` | POST | TODOS |
+| `/api/v1/usuario/login` | POST | TODOS |
+
+##Endpoints EmpresaController
+| Endpoint | Método | Quem pode acessar |
+|---|---|---|
+| `api/v1/empresa/cadastraEmpresa` | POST | Administrador |
+
+### Regras de negócio
+- Um chamado aberto não pode ser excluído.
+- Apenas usuários vinculados a uma empresa podem abrir chamados.
+- Não é possível atribuir um usuário não técnico a um chamado.
+- Apenas o técnico responsável pelo chamado pode atribuir um comentário.
+- Não é possível alterar um chamado fechado.
+- Apenas usuários clientes podem ser atribuídos a uma empresa.
+- Não é possível atribuir clientes a empresas inativas.
