@@ -81,7 +81,7 @@ namespace FlowDesk_API_.Controllers
         }
 
         [Authorize(Roles = "Gestor")]
-        [HttpPatch("{id}/atribuir")]
+        [HttpPatch("{id}/atribuirTecnico")]
         public async Task<IActionResult> AtribuirTecnico(AtribuirTecnicoDto dto, Guid id)
         {
             var atribuirTecnico = await _service.AtribuirTecnico(dto, id);
@@ -89,7 +89,7 @@ namespace FlowDesk_API_.Controllers
         }
 
         [Authorize(Roles = "Gestor")]
-        [HttpPatch("{id}/status")]
+        [HttpPatch("{id}/alterarStatus")]
         public async Task<IActionResult> AlterarStatus(AlterarStatusDto dto, Guid id)
         {
             var alterarStatus = await _service.AlterarStatus(dto, id);

@@ -17,7 +17,7 @@ namespace FlowDesk_API_.Controllers
         }
 
         [Authorize(Roles = "Administrador")]
-        [HttpPost]
+        [HttpPost("cadastraEmpresa")]
         public async Task<IActionResult> CadastraEmpresa(CriarEmpresaDto dto)
         {
             await _empresaService.CadastraEmpresa(dto);

@@ -143,7 +143,7 @@ namespace FlowDesk.Tests
             var tecnicoId = await CriarUsuarioNoBanco($"tecnico-{Guid.NewGuid()}", "Tecnico");
             var chamadoId = await CriarChamadoNoBanco(StatusChamado.Aberto);
 
-            var resposta = await client.PatchAsJsonAsync($"/api/v1/chamado/{chamadoId}/atribuir", new { TecnicoResponsavelId = tecnicoId });
+            var resposta = await client.PatchAsJsonAsync($"/api/v1/chamado/{chamadoId}/atribuirTecnico", new { TecnicoResponsavelId = tecnicoId });
 
             Assert.Equal(
             HttpStatusCode.OK,

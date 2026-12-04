@@ -39,11 +39,5 @@ namespace FlowDesk_API_.Controllers
             return Ok(token);
         }
 
-        [Authorize(Roles = "Administrador")]
-        [HttpGet("teste-admin")]
-        public IActionResult TestarAdministrador()
-        {
-            return Ok("Acesso autorizado!");
-        }
     }
 }

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace FlowDesk_API_.Controllers
 {
     [ApiController]
-    [Route("controller")]
+    [Route("api/v1/usuario")]
     public class UsuarioController: ControllerBase
     {
         private readonly UsuarioService _usuarioService;
