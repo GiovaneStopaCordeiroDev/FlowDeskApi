@@ -1,8 +1,8 @@
-#FlowDesk Api RESTFul
+# FlowDesk Api RESTFul
 
 O FlowDesk é um sistema de chamados para empresas que contratam técnicos para resolver falhas de serviços
 
-##Funcionalidades-
+## Funcionalidades-
 1. Criação, exclusão e modificação de chamados
 2. Cargos definidos e suas permissões(Cliente, Técnico, Gestor e Administrador)
 3. Cliente gera chamados e pode listar chamados pra própria empresa somente
@@ -10,7 +10,7 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 5. Gestor Atribui o Técnico ao chamado e pode listar os chamados das empresas no geral
 6. Administrador possui capacidade de adicionar cargos e as demais permissões
 
-##Tecnologias Utilizadas-
+## Tecnologias Utilizadas-
 1. C#
 2. .Net Framework
 3. JWTBearer
@@ -18,7 +18,7 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 5. PostgreSQL
 6. Identity
 
-##Arquitetura e Organização
+## Arquitetura e Organização
 Pasta Controllers - Feita para organizar os controllers de cada parte das requisições(chamados, login, empresa e usuario);
 Pasta Service - Montagem do que cada endpoint retornará para evitar que as classes de controller fiquem muito volumoso e melhor tratamento de possiveis falhas;
 Pasta DTOs - Modelos de criação, exclusão, leitura e atribuição de técnicos;
@@ -26,12 +26,12 @@ Pasta Context - Onde guarda o código de configuração do banco de dados ;
 Pasta Models - Modelos principais(Chamados, Usuarios, Empresa, etc...);
 Pasta Exceptions - Onde foi mantido as exceções personalizadas para um retorno de falha mais controlado.
 --
-###Projeto de Testes do FlowDesk
+### Projeto de Testes do FlowDesk
 ChamadoControllerTest.cs - Onde reside todos os testes unitários relacionados aos endpoints do chamado;
 CustomWebApplicationFactory.cs - Parte do teste em que é feita do DbContext para uma variação de testes para criação de usuarios de testes com roles e autorizações;
 TestAuthHandler.cs - Onde é feito a mudança do JWT e o Schema de teste para tratamento do usuario de teste.
 
-##Endpoints ChamadoController
+## Endpoints ChamadoController
 | Endpoint | Método | Quem pode acessar |
 |---|---|---|
 | `/api/v1/chamado/listaChamado` | GET | Administrador, Gestor |
@@ -44,19 +44,19 @@ TestAuthHandler.cs - Onde é feito a mudança do JWT e o Schema de teste para tr
 | `/api/v1/chamado/{id}/alterarStatus` | PATCH | Gestor |
 | `/api/v1/chamado/{id}/deletarChamado` | DELETE| Gestor, Administrador|
 
-##Endpoints UsuarioController
+## Endpoints UsuarioController
 | Endpoint | Método | Quem pode acessar |
 |---|---|---|
 | `/api/v1/usuario/atribuir-perfil` | POST | Administrador |
 | `/api/v1/usuario/{usuarioId}/empresa` | PATCH | Administrador |
 
-##Endpoints AuthController
+## Endpoints AuthController
 | Endpoint | Método | Quem pode acessar |
 |---|---|---|
 | `api/v1/auth/registro` | POST | TODOS |
 | `/api/v1/usuario/login` | POST | TODOS |
 
-##Endpoints EmpresaController
+## Endpoints EmpresaController
 | Endpoint | Método | Quem pode acessar |
 |---|---|---|
 | `api/v1/empresa/cadastraEmpresa` | POST | Administrador |
