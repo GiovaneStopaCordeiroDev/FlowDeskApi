@@ -19,17 +19,17 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 6. Identity
 
 ## Arquitetura e Organização
-Pasta Controllers - Feita para organizar os controllers de cada parte das requisições(chamados, login, empresa e usuario);
-Pasta Service - Montagem do que cada endpoint retornará para evitar que as classes de controller fiquem muito volumoso e melhor tratamento de possiveis falhas;
-Pasta DTOs - Modelos de criação, exclusão, leitura e atribuição de técnicos;
-Pasta Context - Onde guarda o código de configuração do banco de dados ;
-Pasta Models - Modelos principais(Chamados, Usuarios, Empresa, etc...);
-Pasta Exceptions - Onde foi mantido as exceções personalizadas para um retorno de falha mais controlado.
+- **Controllers**: Feita para organizar os controllers de cada parte das requisições(chamados, login, empresa e usuario);
+- **Services**: Montagem do que cada endpoint retornará para evitar que as classes de controller fiquem muito volumoso e melhor tratamento de possiveis falhas;
+- **DTOs**: Modelos de criação, exclusão, leitura e atribuição de técnicos;
+- **Context**: Onde guarda o código de configuração do banco de dados ;
+- **Modelos**: Modelos principais(Chamados, Usuarios, Empresa, etc...);
+- **Exceptions**: Onde foi mantido as exceções personalizadas para um retorno de falha mais controlado.
 --
 ### Projeto de Testes do FlowDesk
-ChamadoControllerTest.cs - Onde reside todos os testes unitários relacionados aos endpoints do chamado;
-CustomWebApplicationFactory.cs - Parte do teste em que é feita do DbContext para uma variação de testes para criação de usuarios de testes com roles e autorizações;
-TestAuthHandler.cs - Onde é feito a mudança do JWT e o Schema de teste para tratamento do usuario de teste.
+- **ChamadoControllerTest.cs**: Onde reside todos os testes unitários relacionados aos endpoints do chamado;
+- **CustomWebApplicationFactory.cs**: Parte do teste em que é feita do DbContext para uma variação de testes para criação de usuarios de testes com roles e autorizações;
+- **TestAuthHandler.cs**: Onde é feito a mudança do JWT e o Schema de teste para tratamento do usuario de teste.
 
 ## Endpoints ChamadoController
 | Endpoint | Método | Quem pode acessar |
