@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+FlowDesk.Tests
+.git/
+Dockerfile
+.dockerignore
+appsettings.*.local.json
+.env
+.env.*
+!.env.example
