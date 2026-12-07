@@ -69,7 +69,62 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 - Um chamado aberto não pode ser excluído.
 - Apenas usuários vinculados a uma empresa podem abrir chamados.
 - Não é possível atribuir um usuário não técnico a um chamado.
-- Apenas o técnico responsável pelo chamado pode atribuir um comentário.
+- Cliente abre chamados para a sua empresa
+- Técnicos só podem comentar nos chamados em que são responsáveis; Gestores podem comentar em qualquer chamado.
 - Não é possível alterar um chamado fechado.
 - Apenas usuários clientes podem ser atribuídos a uma empresa.
 - Não é possível atribuir clientes a empresas inativas.
+
+## Como Rodar
+
+### Pré Requisitos
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) (para rodar as migrations)
+- Ferramenta do Entity Framework: `dotnet tool install --global dotnet-ef`
+
+### Passo a passo
+
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/GiovaneStopaCordeiroDev/FlowDeskApi.git
+   cd FlowDeskApi
+   ```
+
+2. Crie o arquivo `.env` a partir do modelo e preencha os valores:
+   ```bash
+   cp .env.example .env
+   ```
+   - `POSTGRES_PASSWORD`: senha do banco (escolha qualquer uma)
+   - `JWT_SECRET`: chave para assinar os tokens (mínimo de 32 caracteres)
+
+3. Suba o banco de dados:
+   ```bash
+   docker compose up -d db
+   ```
+
+4. Crie as tabelas (rodando as migrations):
+   ```bash
+   cd "FlowDesk(API)"
+   dotnet ef database update --connection "Host=localhost;Port=5433;Database=FlowDeskDb;Username=postgres;Password=SUA_SENHA"
+   cd ..
+   ```
+
+5. Suba a API:
+   ```bash
+   docker compose up -d
+   ```
+
+6. Acesse o Swagger: http://localhost:8080/swagger
+
+## Testes
+
+Para rodar os testes:
+```
+dotnet test
+```
+
+## Autor
+
+**Giovane Stopa Cordeiro**
+- GitHub: [GiovaneStopaCordeiroDev](https://github.com/GiovaneStopaCordeiroDev)
+- LinkedIn: [Giovane Stopa Cordeiro](https://www.linkedin.com/in/giovane-stopa-cordeiro/)
