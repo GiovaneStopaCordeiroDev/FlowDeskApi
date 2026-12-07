@@ -12,11 +12,16 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 
 ## Tecnologias Utilizadas
 1. C#
-2. .Net Framework
+2. .NET 10
 3. JWTBearer
 4. xUnit
 5. PostgreSQL
 6. Identity
+7. ASP.NET Core
+8. Entity Framework Core
+9. Swagger
+10. Docker
+
 
 ## Arquitetura e Organização
 - **Controllers**: Feita para organizar os controllers de cada parte das requisições(chamados, login, empresa e usuario);
@@ -25,9 +30,9 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 - **Context**: Onde guarda o código de configuração do banco de dados ;
 - **Modelos**: Modelos principais(Chamados, Usuarios, Empresa, etc...);
 - **Exceptions**: Onde foi mantido as exceções personalizadas para um retorno de falha mais controlado.
---
+---
 ### Projeto de Testes do FlowDesk
-- **ChamadoControllerTest.cs**: Onde reside todos os testes unitários relacionados aos endpoints do chamado;
+- **ChamadoControllerTest.cs**: Onde reside todos os testes de integração relacionados aos endpoints do chamado;
 - **CustomWebApplicationFactory.cs**: Parte do teste em que é feita do DbContext para uma variação de testes para criação de usuarios de testes com roles e autorizações;
 - **TestAuthHandler.cs**: Onde é feito a mudança do JWT e o Schema de teste para tratamento do usuario de teste.
 
@@ -39,8 +44,7 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 | `/api/v1/chamado/listaChamadoPorEmpresa` | GET | Administrador, Gestor |
 | `/api/v1/chamado/publicaChamado` | POST | Qualquer usuário autenticado |
 | `/api/v1/chamado/adicionaComentario` | POST | Gestor, Tecnico |
-| `/api/v1/chamado/{id}/atribuirTecnico  ` | PATCH | Gestor |
-| `/api/v1/chamado/{id}/alterarStatus` | PATCH | Administrador, Gestor |
+| `/api/v1/chamado/{id}/atribuirTecnico` | PATCH | Gestor |
 | `/api/v1/chamado/{id}/alterarStatus` | PATCH | Gestor |
 | `/api/v1/chamado/{id}/deletarChamado` | DELETE| Gestor, Administrador|
 
@@ -53,13 +57,13 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 ## Endpoints AuthController
 | Endpoint | Método | Quem pode acessar |
 |---|---|---|
-| `api/v1/auth/registro` | POST | TODOS |
-| `/api/v1/usuario/login` | POST | TODOS |
+| `/api/v1/auth/registro` | POST | Público(sem login) |
+| `/api/v1/auth/login` | POST | Público(sem login)|
 
 ## Endpoints EmpresaController
 | Endpoint | Método | Quem pode acessar |
 |---|---|---|
-| `api/v1/empresa/cadastraEmpresa` | POST | Administrador |
+| `/api/v1/empresa/cadastraEmpresa` | POST | Administrador |
 
 ### Regras de negócio
 - Um chamado aberto não pode ser excluído.
