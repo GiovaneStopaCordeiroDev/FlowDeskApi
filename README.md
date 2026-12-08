@@ -5,10 +5,9 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 ## Funcionalidades
 1. Criação, exclusão e modificação de chamados
 2. Cargos definidos e suas permissões(Cliente, Técnico, Gestor e Administrador)
-3. Cliente abre chamados para a sua empresa
-4. Técnico é atribuído no chamado para se tornar o responsável da resolução da falha
-5. Gestor Atribui o Técnico ao chamado e pode listar os chamados das empresas no geral
-6. Administrador possui capacidade de adicionar cargos e as demais permissões
+3. Técnico é atribuído no chamado para se tornar o responsável da resolução da falha
+4. Gestor Atribui o Técnico ao chamado e pode listar os chamados das empresas no geral
+5. Administrador possui capacidade de adicionar cargos e as demais permissões
 
 ## Tecnologias Utilizadas
 1. C#
