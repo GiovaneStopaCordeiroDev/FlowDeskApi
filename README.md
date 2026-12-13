@@ -20,6 +20,7 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 8. Entity Framework Core
 9. Swagger
 10. Docker
+11. Ollama LLM Local
 
 
 ## Arquitetura e Organização
@@ -28,7 +29,8 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 - **DTOs**: Modelos de criação, exclusão, leitura e atribuição de técnicos;
 - **Context**: Onde guarda o código de configuração do banco de dados ;
 - **Modelos**: Modelos principais(Chamados, Usuarios, Empresa, etc...);
-- **Exceptions**: Onde foi mantido as exceções personalizadas para um retorno de falha mais controlado.
+- **Exceptions**: Onde foi mantido as exceções personalizadas para um retorno de falha mais controlado;
+- **LLM Local**: IA classifica a prioridade de chamados com base no prompt criado, caso falhe é salvo como média.
 ---
 ### Projeto de Testes do FlowDesk
 - **ChamadoControllerTest.cs**: Onde reside todos os testes de integração relacionados aos endpoints do chamado;
@@ -63,6 +65,11 @@ O FlowDesk é um sistema de chamados para empresas que contratam técnicos para 
 | Endpoint | Método | Quem pode acessar |
 |---|---|---|
 | `/api/v1/empresa/cadastraEmpresa` | POST | Administrador |
+
+## Endpoints EmpresaController
+| Endpoint | Método | Quem pode acessar |
+|---|---|---|
+| `api/v1/IAController/PostIA` | POST | Administrador |
 
 ### Regras de negócio
 - Um chamado aberto não pode ser excluído.
@@ -128,5 +135,4 @@ dotnet test
 ## Autor
 
 **Giovane Stopa Cordeiro**
-- GitHub: [GiovaneStopaCordeiroDev](https://github.com/GiovaneStopaCordeiroDev)
 - LinkedIn: [Giovane Stopa Cordeiro](https://www.linkedin.com/in/giovane-stopa-cordeiro/)
