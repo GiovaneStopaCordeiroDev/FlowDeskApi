@@ -11,6 +11,5 @@ namespace FlowDesk_API_.Dtos
         public required string Titulo { get; set; }
         [Required(ErrorMessage = "Adicione uma descrição para criar o chamado")]
         public required string Descricao { get; set; }
-        public PrioridadeChamado PrioridadeChamado { get; set; }
     }
 }

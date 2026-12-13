@@ -1,6 +1,7 @@
 ﻿using FlowDesk_API_.Context;
 using FlowDesk_API_.Dtos;
 using FlowDesk_API_.Exceptions;
+using FlowDesk_API_.Interfaces;
 using FlowDesk_API_.Modelos;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -14,10 +15,13 @@ namespace FlowDesk_API_.Services
 
         private FlowDeskContext _context;
         private readonly UserManager<Usuario> _userManager;
-        public ChamadoService(FlowDeskContext context, UserManager<Usuario> userManager)
+
+        private readonly IClassificadorPrioridade _classificadorPrioridade; 
+        public ChamadoService(FlowDeskContext context, UserManager<Usuario> userManager, IClassificadorPrioridade classificadorPrioridade)
         {
             _context = context;
             _userManager = userManager;
+            _classificadorPrioridade = classificadorPrioridade;
         }
 
         public async Task<LerChamadoDto> PublicarChamado(CriarChamadoDto dto, string clientId, Guid empresaId)
@@ -28,11 +32,13 @@ namespace FlowDesk_API_.Services
                 Titulo = dto.Titulo,
                 Descricao = dto.Descricao,
                 CriadoEmUtc = DateTimeOffset.UtcNow,
-                PrioridadeChamado = dto.PrioridadeChamado,
                 StatusChamado = StatusChamado.Aberto,
                 Clienteid = clientId,
                 EmpresaId = empresaId
             };
+
+            
+            chamado.PrioridadeChamado = await _classificadorPrioridade.ClassificarPrioridade(dto.Titulo, dto.Descricao);
             _context.Add(chamado);
             await _context.SaveChangesAsync();
             return new LerChamadoDto
@@ -139,6 +145,26 @@ namespace FlowDesk_API_.Services
                 Id = chamado.Id,
                 Titulo = chamado.Titulo,
                 Descricao = chamado.Descricao,
+                PrioridadeChamado = chamado.PrioridadeChamado
+            };
+        }
+
+        public async Task<AlterarPrioridadeDto> AlterarPrioridadeChamado(AlterarPrioridadeDto dto, Guid id)
+        {
+            Chamado? chamado = await _context.Chamados.FirstOrDefaultAsync(c => c.Id == id);
+            if (chamado == null)
+            {
+                throw new Exception("Não foi possivel encontrar o chamado");
+            }
+            if (!Enum.IsDefined(dto.PrioridadeChamado))
+            {
+                throw new Exception("Prioridade do chamado invalida");
+            }
+            chamado.PrioridadeChamado = dto.PrioridadeChamado;
+            _context.Update(chamado);
+            await _context.SaveChangesAsync();
+            return new AlterarPrioridadeDto
+            {
                 PrioridadeChamado = chamado.PrioridadeChamado
             };
         }

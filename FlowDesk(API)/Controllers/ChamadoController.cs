@@ -87,6 +87,14 @@ namespace FlowDesk_API_.Controllers
             var atribuirTecnico = await _service.AtribuirTecnico(dto, id);
             return Ok(atribuirTecnico);
         }
+        [Authorize(Roles = "Gestor")]
+        [HttpPatch("{id}/alterarPrioridade")]
+        public async Task<IActionResult> AlterarPrioridade(AlterarPrioridadeDto dto, Guid id)
+        {
+            var alterarPrioridade = await _service.AlterarPrioridadeChamado(dto, id);
+            return NoContent();
+        }
+
 
         [Authorize(Roles = "Gestor")]
         [HttpPatch("{id}/alterarStatus")]

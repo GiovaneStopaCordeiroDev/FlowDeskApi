@@ -1,20 +1,28 @@
 using FlowDesk_API_.Context;
 using FlowDesk_API_.Exceptions;
+using FlowDesk_API_.Interfaces;
 using FlowDesk_API_.Modelos;
 using FlowDesk_API_.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using OllamaSharp;
 using System.Text;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(opts =>
+{
+    opts.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi(options =>
@@ -58,12 +66,13 @@ var jwtSecret = builder.Configuration["Jwt:Secret"]
     ?? throw new InvalidOperationException("Configure a chave Jwt:Secret.");
 
 
-
+builder.Services.AddSingleton<IChatClient>(new OllamaApiClient("http://localhost:11434", "llama3.2:3b"));
 builder.Services.AddScoped<ChamadoService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<UsuarioService>();
 builder.Services.AddScoped<EmpresaService>();
+builder.Services.AddScoped<IClassificadorPrioridade, ClassificadorOllamaService>();
 builder.Services.AddExceptionHandler<ExceptionHandler>();
 
 builder.Services

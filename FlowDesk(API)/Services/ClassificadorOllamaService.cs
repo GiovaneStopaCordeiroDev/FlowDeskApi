@@ -1,0 +1,40 @@
+﻿using FlowDesk_API_.Controllers;
+using FlowDesk_API_.Interfaces;
+using FlowDesk_API_.Modelos;
+using Microsoft.Extensions.AI;
+using OllamaSharp;
+using static FlowDesk_API_.Modelos.PrioridadeChamadoEnum;
+
+namespace FlowDesk_API_.Services
+{
+    public class ClassificadorOllamaService : IClassificadorPrioridade
+    {
+
+        private readonly IChatClient _client;
+
+        public ClassificadorOllamaService()
+        {
+            _client = new OllamaApiClient("http://localhost:11434", "llama3.2:3b");
+        }
+        public async Task<PrioridadeChamado> ClassificarPrioridade(string titulo, string descricao)
+        {
+            try
+            {
+                List<ChatMessage> messages = new List<ChatMessage>
+            {
+                new ChatMessage(ChatRole.System, "Você classifica a prioridade de chamados de suporte técnico.\r\nResponda APENAS com uma palavra: Baixa, Media, Alta ou Critica.\r\n\r\nCritérios:\r\n- Critica: a empresa inteira não consegue trabalhar, ou existe risco de segurança ou vazamento de dados.\r\n- Alta: um grupo ou setor não consegue trabalhar, ou a empresa inteira trabalha com dificuldade.\r\n- Media: uma pessoa não consegue trabalhar, ou um grupo trabalha com dificuldade.\r\n- Baixa: uma pessoa trabalha com dificuldade, ou é um pedido sem urgência.\r\n\r\nTítulo: ...\r\nDescrição: ..."),
+                new ChatMessage(ChatRole.User, $"{titulo}\n{descricao}")
+            };
+                var resposta = await _client.GetResponseAsync(messages);
+                var respostaTexto = resposta.Text.Trim().TrimEnd('.');
+                var prioridadeChamado = Enum.TryParse<PrioridadeChamado>(respostaTexto, ignoreCase: true, out var prioridade);
+
+                return prioridade ;
+            }
+            catch
+            {
+                return PrioridadeChamado.Media; // Valor padrão caso a classificação falhe
+            }
+        }
+    }
+}
