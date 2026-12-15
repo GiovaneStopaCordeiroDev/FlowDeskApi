@@ -3,6 +3,7 @@ using FlowDesk_API_.Dtos;
 using FlowDesk_API_.Exceptions;
 using FlowDesk_API_.Interfaces;
 using FlowDesk_API_.Modelos;
+using FlowDesk_API_.RabbitMQ.Messages;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,12 +16,14 @@ namespace FlowDesk_API_.Services
 
         private FlowDeskContext _context;
         private readonly UserManager<Usuario> _userManager;
+        private readonly IProducerChamados _producerChamados;
 
         private readonly IClassificadorPrioridade _classificadorPrioridade; 
-        public ChamadoService(FlowDeskContext context, UserManager<Usuario> userManager, IClassificadorPrioridade classificadorPrioridade)
+        public ChamadoService(FlowDeskContext context, UserManager<Usuario> userManager, IProducerChamados producerChamados, IClassificadorPrioridade classificadorPrioridade)
         {
             _context = context;
             _userManager = userManager;
+            _producerChamados = producerChamados;
             _classificadorPrioridade = classificadorPrioridade;
         }
 
@@ -41,6 +44,15 @@ namespace FlowDesk_API_.Services
             chamado.PrioridadeChamado = await _classificadorPrioridade.ClassificarPrioridade(dto.Titulo, dto.Descricao);
             _context.Add(chamado);
             await _context.SaveChangesAsync();
+
+            await _producerChamados.PublicarChamadoAsync(new ChamadoPublicadoMensagem
+            (
+                chamado.Id,
+                chamado.Titulo,
+                chamado.Descricao,
+                chamado.CriadoEmUtc
+            ));
+
             return new LerChamadoDto
             {
                 Id = chamado.Id,

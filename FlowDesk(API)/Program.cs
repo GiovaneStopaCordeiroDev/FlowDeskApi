@@ -2,6 +2,7 @@ using FlowDesk_API_.Context;
 using FlowDesk_API_.Exceptions;
 using FlowDesk_API_.Interfaces;
 using FlowDesk_API_.Modelos;
+using FlowDesk_API_.RabbitMQ;
 using FlowDesk_API_.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -64,9 +65,13 @@ builder.Services.AddOpenApi(options =>
 
 var jwtSecret = builder.Configuration["Jwt:Secret"]
     ?? throw new InvalidOperationException("Configure a chave Jwt:Secret.");
+var OllamaUrl = builder.Configuration["Ollama:Url"]
+    ?? throw new InvalidOperationException("Configure a URL do Ollama.");
+var OllamaModel = builder.Configuration["Ollama:Model"]
+    ?? throw new InvalidOperationException("Configure o modelo do Ollama.");
 
-
-builder.Services.AddSingleton<IChatClient>(new OllamaApiClient("http://localhost:11434", "llama3.2:3b"));
+builder.Services.AddSingleton<IChatClient>(new OllamaApiClient(OllamaUrl, OllamaModel));
+builder.Services.AddScoped<IProducerChamados, RabbitProducer>();
 builder.Services.AddScoped<ChamadoService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<TokenService>();
